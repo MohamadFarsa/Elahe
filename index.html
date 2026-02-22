@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="office-man.png">
+  <title>Elahe</title>
+
+  <!-- فونت فارسی -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Elahe Molaei" />
+  <meta property="og:description" content="Creative Producer" />
+  <meta property="og:image" content="preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;}
+    html,body{height:100%;margin:0;font-family:'Vazirmatn',sans-serif;}
+
+    /* پس‌زمینه متحرک */
+    body {
+      background-image: url(t_red.png);
+      background-size: cover;
+      animation: gradientBG 12s ease infinite;
+      display:flex;align-items:center;justify-content:center;padding:32px;
+      position: relative;
+    }
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    
+
+    /* کارت اصلی با افکت شیشه‌ای */
+    .phone-wrap {
+      width: 400px;
+      height:580px ;
+      background: rgba(13, 13, 14, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius:28px;
+      box-shadow:0 18px 40px rgba(2,6,23,0.35);
+      overflow:hidden;
+      padding-bottom:18px;
+      animation: fadeInUp 1s ease-out;
+    }
+    @keyframes fadeInUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* هدر */
+    .top-hero {
+      height:190px;background:#0d0d0e;position:relative;display:flex;align-items:flex-start;justify-content:center
+    }
+    
+
+    /* آواتار */
+    .avatar-wrap{position:relative;margin-top:38px;z-index:2;display:flex;align-items:center;flex-direction:column}
+    .avatar{width:86px;height:86px;border-radius:50%;overflow:hidden;border:4px solid rgba(231, 14, 14, 0.06);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* متن معرفی */
+    .info{text-align:center;margin-top: 3px; color:#fff;z-index:2}
+    .info h1{margin:0;font-size:18px;font-weight:600}
+    .info p{margin-top: 1px; color:#98a0a8;font-size:13px}
+
+    /* بدنه کارت */
+    .card-body{padding:18px 18px 26px;}
+
+    /* شبکه اجتماعی */
+    .social-row{display:flex;gap:10px;justify-content:center;margin-top:6px}
+    .icon-btn{
+      width:40px;height:40px;border-radius:999px;
+      background:rgba(255,255,255,0.05);
+      display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .icon-btn img{width:18px;height:18px;opacity:0.9}
+
+    /* لینک‌ها */
+    .links{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+    .link{
+      display:flex;align-items:center;gap:10px;padding:12px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#fff;text-decoration:none;
+      transition:all 0.3s ease;
+    }
+    
+    .link .label{flex:1;text-align:right;font-weight:600}
+    .link .meta{font-size:12px;color:#98a0a8}
+
+    /* دکمه افزودن به مخاطبین */
+    .add-contact{
+      margin-top:12px;padding:12px;border-radius:40px;
+      background:linear-gradient(90deg, #06b6d4, #3b82f6);
+      color:white;font-weight:600;text-align:center;
+      cursor:pointer;transition:all 0.3s ease;
+    }
+    
+
+    .small-footer{text-align:center;color:#9ca3af;font-size:12px;margin-top:12px}
+
+    /* دکمه پخش موسیقی */
+    #playMusic {
+      position:fixed;bottom:20px;right:20px;
+      padding:8px 14px;
+      background:#3b82f6;color:white;
+      border:none;border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 4px 12px rgba(0,0,0,0.4);
+      transition:all 0.3s ease;
+      z-index:999;
+    }
+    #playMusic:hover { transform:scale(1.05); }
+
+    @media (max-width:460px){
+      .phone-wrap{width:95%}
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- دکمه شروع موسیقی -->
+  <button id="playMusic">پخش موسیقی</button>
+  <audio id="background-music" loop>
+    <source src="music-.mp3">
+  </audio>
+
+  <div class="phone-wrap" role="main">
+    <div class="top-hero">
+      <div style="width:100%;display:flex;flex-direction:column;align-items:center;">
+        <div class="avatar-wrap">
+          <div class="avatar"><img src="./Elahe.jpeg" alt="عکس پروفایل"></div>
+        </div>
+        <div class="info">
+          <h1>Elahe Molaei</h1>
+          <p></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="social-row">
+        <a class="icon-btn" href="mailto:elahemolaei0130@gmail.com" title="ایمیل">
+          <img src="communication.png" alt="ایمیل">
+        </a>
+
+        <a class="icon-btn" href="https://www.Rubika.ir/Eli3774" title="روبیکا">
+          <img  src="./Rubika.png" alt="روبیکا">
+        </a>
+
+
+
+        <a class="icon-btn" href="https://www.instagram.com/eli42_89/" target="_blank" title="اینستاگرام">
+          <img src="instagram.png" alt="اینستاگرام">
+        </a>
+        <a class="icon-btn" href="https://wa.me/989122989783" title="واتساپ">
+          <img src="whatsapp.png" alt="واتساپ">
+        </a>
+        <a class="icon-btn" href="https://t.me/9122989783" title="تلگرام">
+          <img src="telegram.png" alt="تلگرام">
+        </a>
+      </div>
+      
+
+      <div class="links">
+        <a class="link" href="mailto:elahemolaei0130@gmail.com">
+          <div class="label">ایمیل</div>
+          <div class="meta">elahemolaei0130@gmail.com</div>
+        </a>
+        <a class="link" href="tel:+989122989783">
+          <div class="label">تماس</div>
+          <div class="meta">09122989783</div>
+        </a>
+        <div class="link">
+          <div class="label">آدرس</div>
+          <div class="meta">Tehran - Shahrak Valiasr</div>
+        </div>
+
+        <!-- افزودن به مخاطبین -->
+        <a href="data:text/vcard;charset=utf-8,BEGIN:VCARD%0AVERSION:3.0%0AFN:Elahe%20Molaei%0ATEL:+989122989783%0AEMAIL:elahemolaei0130@gmail.com%0AEND:VCARD" download="Elahe-Number.vcf" style="text-decoration: none;">
+          <div class="add-contact">افزودن به مخاطبین</div>
+        </a>
+      </div>
+
+      <div class="small-footer">© 2026 Amin Farsa</div>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('background-music');
+    const btn = document.getElementById('playMusic');
+
+    btn.addEventListener('click', () => {
+      audio.volume = 0.2; // صدای ملایم
+      audio.play();
+      btn.style.display = 'none'; // بعد از پخش دکمه مخفی شود
+    });
+  </script>
+</body>
+</html>
